@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Erick Ramírez — Frontend Developer">
+  <title>Erick Ramírez — Frontend Developer</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#111a3a"/>
+      <stop offset="1" stop-color="#1a1240"/>
+    </linearGradient>
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="orbA"><stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orbB"><stop offset="0" stop-color="#a78bfa" stop-opacity=".5"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orbC"><stop offset="0" stop-color="#f472b6" stop-opacity=".35"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="320" rx="18"/></clipPath>
+    <clipPath id="roleWin"><rect x="60" y="196" width="620" height="44"/></clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+
+      .orb { animation: drift 14s ease-in-out infinite alternate; }
+      .orb.b { animation-duration: 18s; animation-delay: -6s; }
+      .orb.c { animation-duration: 22s; animation-delay: -11s; }
+      @keyframes drift {
+        0%   { transform: translate(0, 0); }
+        50%  { transform: translate(60px, -30px); }
+        100% { transform: translate(-40px, 25px); }
+      }
+
+      .fade-up { opacity: 0; animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) forwards; }
+      .d1 { animation-delay: .1s; } .d2 { animation-delay: .35s; } .d3 { animation-delay: .6s; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+      /* Roles que rotan: 3 frases, 9 s por ciclo */
+      .role { opacity: 0; animation: role 9s infinite; }
+      .r2 { animation-delay: 3s; } .r3 { animation-delay: 6s; }
+      @keyframes role {
+        0%   { opacity: 0; transform: translateY(26px); }
+        6%   { opacity: 1; transform: none; }
+        30%  { opacity: 1; transform: none; }
+        36%  { opacity: 0; transform: translateY(-26px); }
+        100% { opacity: 0; transform: translateY(-26px); }
+      }
+
+      .caret { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      /* Líneas de código que aparecen en la terminal */
+      .ln { opacity: 0; animation: line 10s infinite; }
+      .l1 { animation-delay: .8s; } .l2 { animation-delay: 1.4s; } .l3 { animation-delay: 2s; }
+      .l4 { animation-delay: 2.6s; } .l5 { animation-delay: 3.2s; } .l6 { animation-delay: 3.8s; }
+      @keyframes line {
+        0%   { opacity: 0; transform: translateX(-8px); }
+        4%   { opacity: 1; transform: none; }
+        85%  { opacity: 1; }
+        92%  { opacity: 0; }
+        100% { opacity: 0; }
+      }
+
+      .float { animation: float 6s ease-in-out infinite; }
+      @keyframes float { 50% { transform: translateY(-8px); } }
+
+      .pulse { animation: pulse 2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+      @keyframes pulse { 50% { opacity: .35; transform: scale(1.6); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+        .fade-up, .ln { opacity: 1; }
+        .role { opacity: 0; } .r1 { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <circle class="orb" cx="180" cy="60" r="220" fill="url(#orbA)"/>
+    <circle class="orb b" cx="980" cy="300" r="260" fill="url(#orbB)"/>
+    <circle class="orb c" cx="640" cy="-40" r="200" fill="url(#orbC)"/>
+  </g>
+
+  <!-- Texto principal -->
+  <g class="sans">
+    <g class="fade-up d1">
+      <circle class="pulse" cx="70" cy="74" r="5" fill="#34d399"/>
+      <text x="86" y="80" fill="#a7f3d0" font-size="16" font-weight="600" letter-spacing="1.5">OPEN TO WORK · DISPONIBLE PARA TRABAJAR</text>
+    </g>
+    <text class="fade-up d2" x="60" y="160" fill="url(#name)" font-size="72" font-weight="800" letter-spacing="-1.5">Erick Ramírez</text>
+  </g>
+
+  <g class="mono fade-up d3">
+    <text x="60" y="226" fill="#64748b" font-size="26">&gt;</text>
+    <g clip-path="url(#roleWin)">
+      <text class="role r1" x="88" y="226" fill="#e2e8f0" font-size="26">Frontend Developer<tspan class="caret" fill="#38bdf8">▍</tspan></text>
+      <text class="role r2" x="88" y="226" fill="#e2e8f0" font-size="26">Tailwind · Docker · Next.js<tspan class="caret" fill="#a78bfa">▍</tspan></text>
+      <text class="role r3" x="88" y="226" fill="#e2e8f0" font-size="26">Building Turnio ☁️ hybrid cloud SaaS<tspan class="caret" fill="#f472b6">▍</tspan></text>
+    </g>
+    <text x="60" y="276" fill="#94a3b8" font-size="16" class="sans">📍 Tamaulipas, México</text>
+  </g>
+
+  <!-- Ventana de terminal -->
+  <g class="float">
+    <g transform="translate(790 46)">
+      <rect width="360" height="228" rx="14" fill="#0b1222" fill-opacity=".85" stroke="#ffffff" stroke-opacity=".1"/>
+      <circle cx="22" cy="22" r="6" fill="#f87171"/>
+      <circle cx="42" cy="22" r="6" fill="#fbbf24"/>
+      <circle cx="62" cy="22" r="6" fill="#34d399"/>
+      <text x="180" y="27" text-anchor="middle" fill="#64748b" font-size="12" class="mono">erick.ts</text>
+      <line x1="0" y1="44" x2="360" y2="44" stroke="#ffffff" stroke-opacity=".08"/>
+      <g class="mono" font-size="15">
+        <text class="ln l1" x="22" y="76"><tspan fill="#c084fc">const</tspan><tspan fill="#e2e8f0"> erick = {</tspan></text>
+        <text class="ln l2" x="40" y="102"><tspan fill="#7dd3fc">role</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#86efac">"Frontend Dev"</tspan><tspan fill="#e2e8f0">,</tspan></text>
+        <text class="ln l3" x="40" y="128"><tspan fill="#7dd3fc">stack</tspan><tspan fill="#e2e8f0">: [</tspan><tspan fill="#86efac">"Tailwind"</tspan><tspan fill="#e2e8f0">, </tspan><tspan fill="#86efac">"Docker"</tspan><tspan fill="#e2e8f0">],</tspan></text>
+        <text class="ln l4" x="40" y="154"><tspan fill="#7dd3fc">learning</tspan><tspan fill="#e2e8f0">: [</tspan><tspan fill="#86efac">"TS"</tspan><tspan fill="#e2e8f0">, </tspan><tspan fill="#86efac">"React"</tspan><tspan fill="#e2e8f0">, </tspan><tspan fill="#86efac">"Node"</tspan><tspan fill="#e2e8f0">],</tspan></text>
+        <text class="ln l5" x="40" y="180"><tspan fill="#7dd3fc">hireable</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fbbf24">true</tspan><tspan fill="#e2e8f0">,</tspan></text>
+        <text class="ln l6" x="22" y="206"><tspan fill="#e2e8f0">};</tspan><tspan class="caret" fill="#38bdf8"> ▍</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>
